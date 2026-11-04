@@ -1,0 +1,168 @@
+{
+  "created": "2019-08-18T21:51:13.964334+08:00",
+  "modified": "2020-01-26T03:22:13.44397+08:00",
+  "id": 3370489,
+  "conceptrecid": "3267290",
+  "doi": "10.5281/zenodo.3370489",
+  "conceptdoi": "10.5281/zenodo.3267290",
+  "doi_url": "https://doi.org/10.5281/zenodo.3370489",
+  "metadata": {
+    "title": "Open-Unmix-Pytorch UMX-HQ",
+    "doi": "10.5281/zenodo.3370489",
+    "publication_date": "2019-08-14",
+    "description": "<p>Weights of the UMX-HQ music separation model for pytorch. For more information, visit https://github.com/sigsep/open-unmix-pytorch</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Fabian-Robert Stöter",
+        "affiliation": "inria",
+        "orcid": "0000-0002-2534-1165"
+      },
+      {
+        "name": "Antoine Liutkus",
+        "affiliation": "inria"
+      }
+    ],
+    "keywords": [
+      "source separation",
+      "deep learning",
+      "pytorch"
+    ],
+    "version": "1.0.1",
+    "resource_type": {
+      "title": "Software",
+      "type": "software"
+    },
+    "license": {
+      "id": "mit-license"
+    },
+    "communities": [
+      {
+        "id": "sigsep"
+      }
+    ],
+    "relations": {
+      "version": [
+        {
+          "index": 1,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "3267290"
+          }
+        }
+      ]
+    }
+  },
+  "title": "Open-Unmix-Pytorch UMX-HQ",
+  "links": {
+    "self": "https://zenodo.org/api/records/3370489",
+    "self_html": "https://zenodo.org/records/3370489",
+    "preview_html": "https://zenodo.org/records/3370489?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.3370489",
+    "self_doi": "https://doi.org/10.5281/zenodo.3370489",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.3370489",
+    "reserve_doi": "https://zenodo.org/api/records/3370489/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/3267290",
+    "parent_html": "https://zenodo.org/records/3267290",
+    "parent_doi": "https://doi.org/10.5281/zenodo.3267290",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.3267290",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:3370489/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:3370489/sequence/default",
+    "files": "https://zenodo.org/api/records/3370489/files",
+    "media_files": "https://zenodo.org/api/records/3370489/media-files",
+    "latest": "https://zenodo.org/api/records/3370489/versions/latest",
+    "latest_html": "https://zenodo.org/records/3370489/latest",
+    "versions": "https://zenodo.org/api/records/3370489/versions",
+    "draft": "https://zenodo.org/api/records/3370489/draft",
+    "access_links": "https://zenodo.org/api/records/3370489/access/links",
+    "access_grants": "https://zenodo.org/api/records/3370489/access/grants",
+    "access_users": "https://zenodo.org/api/records/3370489/access/users",
+    "access_request": "https://zenodo.org/api/records/3370489/access/request",
+    "access": "https://zenodo.org/api/records/3370489/access",
+    "communities": "https://zenodo.org/api/records/3370489/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/3370489/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/3370489/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/3370489/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/3370489/quota-increase",
+    "requests": "https://zenodo.org/api/records/3370489/requests"
+  },
+  "updated": "2020-01-26T03:22:13.44397+08:00",
+  "recid": "3370489",
+  "revision": 5,
+  "files": [
+    {
+      "id": "30a0780d-181b-4832-97c7-316e7fc1b209",
+      "key": "bass-8d85a5bd.pth",
+      "size": 35637796,
+      "checksum": "md5:8cc37d31903fe48306468ee968f4b1b6",
+      "links": {
+        "self": "https://zenodo.org/api/records/3370489/files/bass-8d85a5bd.pth/content"
+      }
+    },
+    {
+      "id": "f2fe1def-a1a0-42ae-9bd5-e74c37ae921a",
+      "key": "drums-9619578f.pth",
+      "size": 35637796,
+      "checksum": "md5:cebf76e196e73e85d247f462c31e36fc",
+      "links": {
+        "self": "https://zenodo.org/api/records/3370489/files/drums-9619578f.pth/content"
+      }
+    },
+    {
+      "id": "f99adc1c-8e14-48ba-b885-1dd574249afa",
+      "key": "UMXHQ-MUSDB18.zip",
+      "size": 998472,
+      "checksum": "md5:cfebac4d3ecf515956e2ef1f06db3e50",
+      "links": {
+        "self": "https://zenodo.org/api/records/3370489/files/UMXHQ-MUSDB18.zip/content"
+      }
+    },
+    {
+      "id": "6a22fb67-3527-416d-a9ad-f4d22945c0e7",
+      "key": "vocals-b62c91ce.pth",
+      "size": 35637796,
+      "checksum": "md5:d918985fad0fedf6d9ce89e279aa7218",
+      "links": {
+        "self": "https://zenodo.org/api/records/3370489/files/vocals-b62c91ce.pth/content"
+      }
+    },
+    {
+      "id": "46634f6e-6fa9-4b27-8bb0-668d7101d117",
+      "key": "training-json-logs.zip",
+      "size": 74191,
+      "checksum": "md5:2f62fd3cffb233668e1d21ae3f7de3f1",
+      "links": {
+        "self": "https://zenodo.org/api/records/3370489/files/training-json-logs.zip/content"
+      }
+    },
+    {
+      "id": "0e52f7a5-b263-45f4-9cd7-cb95b0b3e25b",
+      "key": "other-b52fbbf7.pth",
+      "size": 35637796,
+      "checksum": "md5:8637606623ed7c74986789c3b1f94bc6",
+      "links": {
+        "self": "https://zenodo.org/api/records/3370489/files/other-b52fbbf7.pth/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "30160"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 62961,
+    "unique_downloads": 36517,
+    "views": 5166,
+    "unique_views": 4653,
+    "version_downloads": 32341,
+    "version_unique_downloads": 28473,
+    "version_unique_views": 4066,
+    "version_views": 4539
+  },
+  "state": "done",
+  "submitted": true
+}

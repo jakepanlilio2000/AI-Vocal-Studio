@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AIVocalStudio.Core/AIVocalStudio.Core.csproj" />
+    <Project Path="src/AIVocalStudio.Infrastructure/AIVocalStudio.Infrastructure.csproj" />
+    <Project Path="src/AIVocalStudio.Desktop/AIVocalStudio.Desktop.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,245 @@
+{
+  "schema_version": 2,
+  "catalog_version": 2,
+  "default_selection": {
+    "model_id": "uvr-mdx-net-inst-hq-3",
+    "revision_id": "uvr-hq3-20261031"
+  },
+  "models": [
+    {
+      "model_id": "uvr-mdx-net-inst-hq-3",
+      "display_name": "UVR MDX-Net Inst HQ 3",
+      "family": "mdx_net",
+      "adapter_id": "audio-separator-mdx-cpu",
+      "adapter_version": "1",
+      "filename": "UVR-MDX-NET-Inst_HQ_3.onnx",
+      "source_url": "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Inst_HQ_3.onnx",
+      "format": "onnx",
+      "size_bytes": 66759214,
+      "sha256": "317554b07fe1ea5279a77f2b1520a41ea4b93432560c4ffd08792c30fddf9adc",
+      "checksum_source": "audio-separator 0.48.0 model-checksums.json; wheel SHA256 c97b3bedcd54b401c22df7d518284a9ed143f66071496347e9f8da9d32ca7aec",
+      "license": "MIT per UVR author model-use statement",
+      "license_url": "https://github.com/Anjok07/ultimatevocalremovergui/blob/a5f88453bfb2b38b05a965bcf67727243e0cbf19/README.md#license",
+      "license_review_id": "development-use-2026-10-31",
+      "redistribution_approved": false,
+      "output_stems": [
+        "vocals",
+        "instrumental"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda",
+        "directml"
+      ],
+      "compatibility": {
+        "cpu": "verified Windows x64; see docs/AUDIO_PIPELINE.md",
+        "cuda": "experimental; adapter tests only, NVIDIA hardware not run",
+        "directml": "experimental; MDX execution observed on Intel UHD 730, AMD RX 6700 XT not run; see docs/HARDWARE.md"
+      },
+      "sample_rate": 44100,
+      "estimated_ram_mb": 4096,
+      "estimated_vram_mb": null,
+      "memory_note": "Planning estimate; measure peak working set for the intended input duration.",
+      "parameters_source": "https://raw.githubusercontent.com/TRvlvr/application_data/3826b05b570dbd4fbedbc807758803b35348ba1b/mdx_model_data/model_data_new.json",
+      "parameters_registry_sha256": "1aca8f9bcc57233bc714029663a9ec2345d9c7721f91e5e08f46392a879c6a9a",
+      "uvr_parameter_key": "55657dd70583b0fedfba5f67df11d711",
+      "parameters": {
+        "compensate": 1.022,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Instrumental"
+      },
+      "settings": {
+        "hop_length": 1024,
+        "segment_size": 256,
+        "overlap": 0.25,
+        "batch_size": 1,
+        "enable_denoise": false
+      },
+      "runtime_profiles": {
+        "cpu": "runtime-cpu.json",
+        "cuda": "runtime-cuda.json",
+        "directml": "runtime-directml.json"
+      },
+      "revision_id": "uvr-hq3-20261031",
+      "description": "Reviewed two-stem ONNX checkpoint for instrumental creation and vocal separation. Additional architectures are metadata-only until adapters and checkpoints are reviewed.",
+      "source_attribution": "Ultimate Vocal Remover: Anjok07 and aufr33; MDX: Kuielab / Woosung Choi; integration: Audio Separator / Nomad Karaoke.",
+      "sample_rates": [
+        44100
+      ],
+      "license_status": "development_reviewed",
+      "verification_status": "reviewed_development",
+      "installation_approved": true,
+      "legacy_flat_layout": true,
+      "cpu_support": "verified",
+      "memory_requirements": {
+        "estimated_ram_mb": 4096,
+        "estimated_vram_mb": null,
+        "measured_peak_ram_bytes": null,
+        "measurement_scope": "4096 MiB is a planning estimate; workload-wide measured requirements are unknown. Short-excerpt measurements in docs/HARDWARE.md are not a maximum."
+      },
+      "backend_compatibility": {
+        "cpu": {
+          "status": "verified",
+          "evidence": "Real Windows x64 CPU inference; see docs/CRITICAL_REPAIR_REPORT.md."
+        },
+        "cuda": {
+          "status": "untested",
+          "evidence": "Experimental adapter logic only; real NVIDIA execution NOT RUN."
+        },
+        "directml": {
+          "status": "experimental",
+          "evidence": "Real model compute on Intel UHD 730; AMD RX 6700 XT NOT RUN. Exact current driver/runtime evidence is checked separately."
+        }
+      }
+    },
+    {
+      "model_id": "open-unmix-umxhq",
+      "display_name": "Open-Unmix UMX-HQ",
+      "family": "open_unmix",
+      "adapter_id": "open-unmix-umxhq-cpu",
+      "adapter_version": "1",
+      "filename": "install.json",
+      "source_url": "https://zenodo.org/api/records/3370489/files/vocals-b62c91ce.pth/content",
+      "format": "torch_state_dict_bundle",
+      "size_bytes": 142551184,
+      "sha256": "44eb1afd74116040f524d6314901edf2ab4b68103cfac3c1a44a18641537c998",
+      "license": "MIT (UMX-HQ weights and reviewed Inria implementation; runtime terms separate)",
+      "license_url": "https://zenodo.org/records/3370489",
+      "license_review_id": "umxhq-3370489-2026-11-02",
+      "redistribution_approved": false,
+      "output_stems": [
+        "vocals",
+        "drums",
+        "bass",
+        "other"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "sample_rate": 44100,
+      "parameters": {
+        "nb_bins": 2049,
+        "nb_channels": 2,
+        "hidden_size": 512,
+        "max_bin": 1487,
+        "n_fft": 4096,
+        "n_hop": 1024,
+        "source_commit": "fb672c9584997c2b05e148eeaa65b4c23ed4693b"
+      },
+      "settings": {
+        "chunk_seconds": 10,
+        "overlap_seconds": 2,
+        "wiener_iterations": 1,
+        "wiener_window_frames": 300,
+        "softmask": false,
+        "residual": false
+      },
+      "runtime_profiles": {
+        "cpu": "runtime-cpu.json"
+      },
+      "revision_id": "zenodo-3370489-v1",
+      "description": "Four learned target models with one-iteration multichannel Wiener reconstruction. Reviewed CPU-only, bounded 10-second processing with two-second overlap. UMX-HQ MIT deposit; not UMX-L.",
+      "source_attribution": "Inria; Fabian-Robert St\u00f6ter and Antoine Liutkus. UMX-HQ weights: Zenodo 3370489 v1.0.1; Open-Unmix implementation fb672c9584997c2b05e148eeaa65b4c23ed4693b",
+      "sample_rates": [
+        44100
+      ],
+      "license_status": "development_reviewed",
+      "verification_status": "reviewed_development",
+      "installation_approved": true,
+      "legacy_flat_layout": false,
+      "cpu_support": "verified",
+      "memory_requirements": {
+        "estimated_ram_mb": 2048,
+        "estimated_vram_mb": null,
+        "measured_peak_ram_bytes": 645820416,
+        "measurement_scope": "Admission CPU forward on six seconds: 645,820,416-byte native working set. 2048 MiB is a planning estimate, not a full-song maximum; adapter uses bounded 10-second chunks. See UMX report."
+      },
+      "backend_compatibility": {
+        "cpu": {
+          "status": "verified",
+          "evidence": "Restricted loading and real six-second four-target CPU forward on pinned torch 2.8.0+cpu; see docs/PHASE_4_9_2C2_UMX_REPORT.md for application acceptance."
+        },
+        "cuda": {
+          "status": "untested",
+          "evidence": "Future backend only; not enabled in this adapter. Physical NVIDIA NOT RUN."
+        },
+        "directml": {
+          "status": "unsupported",
+          "evidence": "PyTorch UMX-HQ adapter has no reviewed DirectML implementation. MDX ONNX evidence does not apply."
+        }
+      },
+      "output_contract": {
+        "schema_version": 1,
+        "output_count": 4,
+        "sample_rate": 44100,
+        "alignment": {
+          "reference": "normalized_input",
+          "start_frame": 0,
+          "max_frame_delta": 1
+        },
+        "stems": [
+          {
+            "id": "vocals",
+            "display_name": "Vocals",
+            "channels": 2,
+            "export_basename": "vocals"
+          },
+          {
+            "id": "drums",
+            "display_name": "Drums",
+            "channels": 2,
+            "export_basename": "drums"
+          },
+          {
+            "id": "bass",
+            "display_name": "Bass",
+            "channels": 2,
+            "export_basename": "bass"
+          },
+          {
+            "id": "other",
+            "display_name": "Other",
+            "channels": 2,
+            "export_basename": "other"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "stem": "vocals",
+          "filename": "vocals-b62c91ce.pth",
+          "size_bytes": 35637796,
+          "sha256": "b62c91cedbc7a066f1778ead5b5cecb377aa3a46a31af1cce7c5c8769339d083",
+          "source_url": "https://zenodo.org/api/records/3370489/files/vocals-b62c91ce.pth/content",
+          "format": "torch_state_dict"
+        },
+        {
+          "stem": "drums",
+          "filename": "drums-9619578f.pth",
+          "size_bytes": 35637796,
+          "sha256": "9619578f885c54737cb0234f9f9a4a679ee4f31438fd77fd1dbe02bb16c2da0a",
+          "source_url": "https://zenodo.org/api/records/3370489/files/drums-9619578f.pth/content",
+          "format": "torch_state_dict"
+        },
+        {
+          "stem": "bass",
+          "filename": "bass-8d85a5bd.pth",
+          "size_bytes": 35637796,
+          "sha256": "8d85a5bd3f996a8867fca0e8442e077e5a3f5ec747a6112742452a8f347b39c8",
+          "source_url": "https://zenodo.org/api/records/3370489/files/bass-8d85a5bd.pth/content",
+          "format": "torch_state_dict"
+        },
+        {
+          "stem": "other",
+          "filename": "other-b52fbbf7.pth",
+          "size_bytes": 35637796,
+          "sha256": "b52fbbf76479e752bd72e02304c602ac7802aa5bfbfb9cd12054b2695d5093ab",
+          "source_url": "https://zenodo.org/api/records/3370489/files/other-b52fbbf7.pth/content",
+          "format": "torch_state_dict"
+        }
+      ]
+    }
+  ]
+}

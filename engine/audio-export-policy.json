@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "policy_id": "audio-export-v1",
+  "formats": {
+    "wav": ["-c:a", "pcm_f32le"],
+    "flac": ["-c:a", "flac", "-sample_fmt", "s32", "-bits_per_raw_sample", "24"],
+    "mp3": ["-c:a", "libmp3lame", "-b:a", "320k"]
+  }
+}

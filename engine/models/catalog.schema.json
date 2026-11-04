@@ -1,0 +1,599 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-vocal-studio:catalog:2",
+  "title": "AI Vocal Studio reviewed model catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "default_selection",
+    "models"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "catalog_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "default_selection": {
+      "type": "object",
+      "required": [
+        "model_id",
+        "revision_id"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string"
+        },
+        "revision_id": {
+          "type": "string"
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/model"
+      }
+    }
+  },
+  "$defs": {
+    "model": {
+      "type": "object",
+      "required": [
+        "adapter_id",
+        "adapter_version",
+        "backend_compatibility",
+        "cpu_support",
+        "description",
+        "display_name",
+        "family",
+        "filename",
+        "format",
+        "installation_approved",
+        "legacy_flat_layout",
+        "license",
+        "license_review_id",
+        "license_status",
+        "license_url",
+        "memory_requirements",
+        "model_id",
+        "output_stems",
+        "parameters",
+        "redistribution_approved",
+        "revision_id",
+        "runtime_profiles",
+        "sample_rate",
+        "sample_rates",
+        "settings",
+        "sha256",
+        "size_bytes",
+        "source_attribution",
+        "source_url",
+        "supported_devices",
+        "verification_status"
+      ],
+      "properties": {
+        "adapter_id": {
+          "enum": [
+            "audio-separator-mdx-cpu",
+            "audio-separator-bs-roformer",
+            "audio-separator-melband-roformer",
+            "audio-separator-vr",
+            "audio-separator-demucs",
+            "open-unmix-umxhq-cpu"
+          ]
+        },
+        "adapter_version": {
+          "const": "1"
+        },
+        "backend_compatibility": {
+          "type": "object",
+          "required": [
+            "cpu",
+            "cuda",
+            "directml"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cpu": {
+              "type": "object",
+              "required": [
+                "status",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "verified",
+                    "experimental",
+                    "untested",
+                    "unsupported"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              }
+            },
+            "cuda": {
+              "type": "object",
+              "required": [
+                "status",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "verified",
+                    "experimental",
+                    "untested",
+                    "unsupported"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              }
+            },
+            "directml": {
+              "type": "object",
+              "required": [
+                "status",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "verified",
+                    "experimental",
+                    "untested",
+                    "unsupported"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              }
+            }
+          }
+        },
+        "checksum_source": {
+          "type": "string"
+        },
+        "compatibility": {
+          "type": "object"
+        },
+        "cpu_support": {
+          "enum": [
+            "verified",
+            "untested",
+            "unsupported"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "estimated_ram_mb": {
+          "type": "integer"
+        },
+        "estimated_vram_mb": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "family": {
+          "enum": [
+            "mdx_net",
+            "bs_roformer",
+            "melband_roformer",
+            "vr",
+            "demucs",
+            "open_unmix"
+          ]
+        },
+        "filename": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,159}$"
+        },
+        "format": {
+          "enum": [
+            "onnx",
+            "safetensors",
+            "torch_state_dict",
+            "torch_state_dict_bundle"
+          ]
+        },
+        "installation_approved": {
+          "type": "boolean"
+        },
+        "legacy_flat_layout": {
+          "type": "boolean"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "license_review_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "license_status": {
+          "enum": [
+            "development_reviewed",
+            "unknown"
+          ]
+        },
+        "license_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048,
+          "pattern": "^https://"
+        },
+        "memory_note": {
+          "type": "string"
+        },
+        "memory_requirements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "estimated_ram_mb",
+            "estimated_vram_mb",
+            "measured_peak_ram_bytes",
+            "measurement_scope"
+          ],
+          "properties": {
+            "estimated_ram_mb": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "estimated_vram_mb": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "measured_peak_ram_bytes": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "measurement_scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        },
+        "model_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "output_stems": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          }
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "parameters_registry_sha256": {
+          "type": "string"
+        },
+        "parameters_source": {
+          "type": "string"
+        },
+        "redistribution_approved": {
+          "type": "boolean"
+        },
+        "revision_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "runtime_profiles": {
+          "type": "object"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 192000
+        },
+        "sample_rates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 8000,
+            "maximum": 192000
+          }
+        },
+        "settings": {
+          "type": "object"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "source_attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048,
+          "pattern": "^https://"
+        },
+        "supported_devices": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "cpu",
+              "cuda",
+              "directml"
+            ]
+          }
+        },
+        "uvr_parameter_key": {
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "reviewed_development",
+            "unreviewed"
+          ]
+        },
+        "output_contract": {
+          "$ref": "#/$defs/output_contract"
+        },
+        "assets": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stem",
+              "filename",
+              "size_bytes",
+              "sha256",
+              "source_url",
+              "format"
+            ],
+            "properties": {
+              "stem": {
+                "enum": [
+                  "vocals",
+                  "drums",
+                  "bass",
+                  "other"
+                ]
+              },
+              "filename": {
+                "type": "string"
+              },
+              "size_bytes": {
+                "const": 35637796
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "source_url": {
+                "enum": [
+                  "https://zenodo.org/api/records/3370489/files/vocals-b62c91ce.pth/content",
+                  "https://zenodo.org/api/records/3370489/files/drums-9619578f.pth/content",
+                  "https://zenodo.org/api/records/3370489/files/bass-8d85a5bd.pth/content",
+                  "https://zenodo.org/api/records/3370489/files/other-b52fbbf7.pth/content"
+                ]
+              },
+              "format": {
+                "const": "torch_state_dict"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "installation_approved": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verification_status": {
+                "const": "reviewed_development"
+              },
+              "license_status": {
+                "const": "development_reviewed"
+              },
+              "filename": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "source_url": {
+                "type": "string"
+              },
+              "license_url": {
+                "type": "string"
+              },
+              "license_review_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "model_id": {
+                  "const": "uvr-mdx-net-inst-hq-3"
+                },
+                "revision_id": {
+                  "const": "uvr-hq3-20261031"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "output_contract"
+            ]
+          }
+        }
+      ]
+    },
+    "output_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "output_count",
+        "sample_rate",
+        "alignment",
+        "stems"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "output_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 192000
+        },
+        "alignment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reference",
+            "start_frame",
+            "max_frame_delta"
+          ],
+          "properties": {
+            "reference": {
+              "const": "normalized_input"
+            },
+            "start_frame": {
+              "type": "integer",
+              "const": 0
+            },
+            "max_frame_delta": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "stems": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "display_name",
+              "channels",
+              "export_basename"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "display_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "channels": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "export_basename": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "The standard-library validator also enforces exact approved URLs, immutable revision seals, Windows filename safety, adapter contracts, license gates and atomic catalog-update rules."
+}

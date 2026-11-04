@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/sigsep/open-unmix-pytorch",
+  "commit": "fb672c9584997c2b05e148eeaa65b4c23ed4693b",
+  "license": "MIT",
+  "files": {
+    "model.py": {
+      "upstream_sha256": "78a1a56719669de7f860bfebfab9d86295f5a4c14850faee7c66c8fcc82a1233",
+      "retained_sha256": "78a1a56719669de7f860bfebfab9d86295f5a4c14850faee7c66c8fcc82a1233"
+    },
+    "filtering.py": {
+      "upstream_sha256": "563dc9db44f39fd6051c12d7cc5ce3846494368406cba70f10241a0095bc912c",
+      "retained_sha256": "563dc9db44f39fd6051c12d7cc5ce3846494368406cba70f10241a0095bc912c"
+    },
+    "transforms.py": {
+      "upstream_sha256": "7531fb42c241d99a8496bb0058f0e2522172f6cc9c27bb160fdb5ba0c94a918a",
+      "retained_sha256": "2daf7462b28052e1325174163797cd5d12c08153461c9720af891bc4434fa99e"
+    },
+    "LICENSE": {
+      "upstream_sha256": "4f7b047ffafb9fbb39a40d605bab961b9b030711addce6e9d23886c2ae3b105e",
+      "retained_sha256": "4f7b047ffafb9fbb39a40d605bab961b9b030711addce6e9d23886c2ae3b105e"
+    }
+  }
+}

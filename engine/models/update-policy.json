@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "policy_version": 1,
+  "revisions": [
+    {"model_id": "uvr-mdx-net-inst-hq-3", "revision_id": "uvr-hq3-20261031", "manifest_sha256": "1c2c81ed89c3e8c0b66039a6c0d57a9c98821b32487c6f627d93440211a69881", "supersedes": null},
+    {"model_id": "open-unmix-umxhq", "revision_id": "zenodo-3370489-v1", "manifest_sha256": "556875726c9376ee4f04226a001998b10afada65c9bac676629b6eaa500c6e18", "supersedes": null}
+  ]
+}

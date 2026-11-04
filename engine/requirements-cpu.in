@@ -1,0 +1,6 @@
+# Windows x64 CPython 3.11. Exact direct dependencies; the generated lock pins all transitives.
+audio-separator[cpu]==0.48.0
+torch @ https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp311-cp311-win_amd64.whl
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp311-cp311-win_amd64.whl
+onnxruntime==1.23.2
+numpy==2.2.6

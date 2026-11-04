@@ -1,0 +1,15 @@
+{
+  "python": "3.11",
+  "packages": {
+    "audio-separator": "0.48.0",
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu",
+    "numpy": "2.2.6",
+    "onnxruntime-directml": "1.24.4"
+  },
+  "forbidden_packages": [
+    "onnxruntime",
+    "torch-directml",
+    "onnxruntime-gpu"
+  ]
+}

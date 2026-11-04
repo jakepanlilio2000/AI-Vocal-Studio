@@ -1,0 +1,19 @@
+<UserControl x:Class="AIVocalStudio.Desktop.Controls.StudioPresetPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Border Style="{StaticResource Card}"><Expander Header="Processing presets · exact revision snapshots"><StackPanel Margin="0,10,0,0" IsEnabled="{Binding CanConfigure}">
+  <ComboBox ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset}" DisplayMemberPath="Summary" AutomationProperties.Name="Saved processing preset" />
+  <TextBlock Text="{Binding PresetSummary}" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+  <TextBox Text="{Binding PresetName,UpdateSourceTrigger=PropertyChanged}" MaxLength="120" AutomationProperties.Name="Preset name for create edit rename or duplicate" />
+  <WrapPanel><ComboBox Width="130" ItemsSource="{Binding PresetCategories}" SelectedItem="{Binding PresetCategory}" AutomationProperties.Name="Provisional preset category" />
+   <ComboBox Width="110" ItemsSource="{Binding PresetBackends}" SelectedItem="{Binding PresetBackend}" AutomationProperties.Name="Preset backend" />
+   <ComboBox Width="70" ItemsSource="{Binding PresetThreads}" SelectedItem="{Binding PresetThreadCount}" AutomationProperties.Name="Preset DSP threads" />
+   <ComboBox Width="90" ItemsSource="{Binding PresetFormats}" SelectedItem="{Binding PresetOutputFormat}" AutomationProperties.Name="Preset output format" />
+   <CheckBox Content="Explicit CPU fallback" IsChecked="{Binding PresetAllowFallback}" VerticalAlignment="Center" />
+  </WrapPanel>
+  <WrapPanel><Button Content="Refresh presets" Command="{Binding RefreshPresetsCommand}" /><Button Content="Create from selected model" Command="{Binding CreatePresetCommand}" />
+   <Button Content="Save edits / rename" Command="{Binding SavePresetCommand}" /><Button Content="Save as new / duplicate" Command="{Binding DuplicatePresetCommand}" />
+   <Button Content="Restore factory as new" Command="{Binding RestoreDefaultPresetCommand}" /><Button Content="Delete…" Command="{Binding DeletePresetCommand}" />
+   <Button Content="Apply to next job" Command="{Binding ApplyPresetCommand}" /><Button Content="Apply to selected pending batch jobs" Command="{Binding ApplyPresetToBatchCommand}" />
+  </WrapPanel>
+  <TextBlock Text="High Quality and Max Vocal Removal: unavailable until comparative quality evaluation supports those claims. Fast/Balanced names are provisional; model reconstruction stays fixed. Import stream/channel choices remain explicit per source." Style="{StaticResource Caption}" TextWrapping="Wrap" />
+ </StackPanel></Expander></Border>
+</UserControl>

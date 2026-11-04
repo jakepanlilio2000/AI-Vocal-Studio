@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup><EmbeddedResource Include="../../engine/audio-formats.json" LogicalName="audio-formats.json" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../engine/audio-export-policy.json" LogicalName="audio-export-policy.json" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../engine/studio-preset-defaults.json" LogicalName="studio-preset-defaults.json" /></ItemGroup>
+</Project>

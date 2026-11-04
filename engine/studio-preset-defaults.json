@@ -1,0 +1,65 @@
+[
+  {
+    "schema_version": 1,
+    "preset_id": "49600000000040008000000000000001",
+    "name": "Fast \u2014 MDX CPU (provisional)",
+    "category": "Fast",
+    "model_id": "uvr-mdx-net-inst-hq-3",
+    "revision_id": "uvr-hq3-20261031",
+    "manifest_sha256": "1c2c81ed89c3e8c0b66039a6c0d57a9c98821b32487c6f627d93440211a69881",
+    "checkpoint_sha256": "317554b07fe1ea5279a77f2b1520a41ea4b93432560c4ffd08792c30fddf9adc",
+    "adapter_id": "audio-separator-mdx-cpu",
+    "adapter_version": "1",
+    "backend": "cpu",
+    "thread_count": 4,
+    "model_settings": {
+      "hop_length": 1024,
+      "segment_size": 256,
+      "overlap": 0.25,
+      "batch_size": 1,
+      "enable_denoise": false
+    },
+    "output_format": "wav",
+    "allow_cpu_fallback": false,
+    "quality_status": "provisional",
+    "evidence": [
+      "docs/PHASE_4_9_5_REPORT.md",
+      "docs/PHASE_4_9_2C3_REPORT.md"
+    ],
+    "created_utc": "",
+    "updated_utc": "",
+    "export_policy_sha256": "2e73abeabdf9f08e6ded3851543020d57ac807c3272b4db6d80787d99c19a568"
+  },
+  {
+    "schema_version": 1,
+    "preset_id": "49600000000040008000000000000002",
+    "name": "Balanced \u2014 UMX CPU (provisional)",
+    "category": "Balanced",
+    "model_id": "open-unmix-umxhq",
+    "revision_id": "zenodo-3370489-v1",
+    "manifest_sha256": "556875726c9376ee4f04226a001998b10afada65c9bac676629b6eaa500c6e18",
+    "checkpoint_sha256": "44eb1afd74116040f524d6314901edf2ab4b68103cfac3c1a44a18641537c998",
+    "adapter_id": "open-unmix-umxhq-cpu",
+    "adapter_version": "1",
+    "backend": "cpu",
+    "thread_count": 4,
+    "model_settings": {
+      "chunk_seconds": 10,
+      "overlap_seconds": 2,
+      "wiener_iterations": 1,
+      "wiener_window_frames": 300,
+      "softmask": false,
+      "residual": false
+    },
+    "output_format": "wav",
+    "allow_cpu_fallback": false,
+    "quality_status": "provisional",
+    "evidence": [
+      "docs/PHASE_4_9_5_REPORT.md",
+      "docs/PHASE_4_9_2C3_REPORT.md"
+    ],
+    "created_utc": "",
+    "updated_utc": "",
+    "export_policy_sha256": "2e73abeabdf9f08e6ded3851543020d57ac807c3272b4db6d80787d99c19a568"
+  }
+]

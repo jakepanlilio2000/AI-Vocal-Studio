@@ -1,0 +1,14 @@
+# Normalize ordinary source/documentation; preserve raw identities below.
+* text=auto eol=lf
+# Locks, vendor provenance, policies and execution fingerprints hash exact bytes.
+engine/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+assets/media-validation/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve upstream/captured notice formatting as well as bytes.
+engine/ai_vocal_engine/vendor/** -whitespace
+licenses/** -text -whitespace
+*.png binary
+*.jpg binary
+*.ico binary
+*.wav binary
+*.flac binary
+*.mp3 binary

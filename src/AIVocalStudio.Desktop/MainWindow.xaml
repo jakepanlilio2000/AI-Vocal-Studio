@@ -1,0 +1,490 @@
+<Window x:Class="AIVocalStudio.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:AIVocalStudio.Desktop.Controls"
+        Title="AI Vocal Studio" Width="1440" Height="920" MinWidth="1000" MinHeight="700"
+        Background="{StaticResource WindowBrush}" FontFamily="Segoe UI" FontSize="14"
+        WindowStartupLocation="CenterScreen" Loaded="OnLoaded" Closing="OnClosing"
+        AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
+  <Window.InputBindings><KeyBinding Gesture="Ctrl+O" Command="{Binding ImportCommand}" /></Window.InputBindings>
+  <Grid Background="{StaticResource WindowBrush}">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="218" /><ColumnDefinition /></Grid.ColumnDefinitions>
+    <Border Background="#101825" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="16,26,16,18">
+        <StackPanel DockPanel.Dock="Top" Margin="12,0,8,26">
+          <TextBlock Text="AI VOCAL" FontWeight="Bold" FontSize="23" />
+          <TextBlock Text="STUDIO" FontSize="12" Foreground="{StaticResource AccentBrush}" Margin="1,3,0,0" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="12,20,8,0">
+          <Border Background="#16362F" CornerRadius="5" Padding="10,7" HorizontalAlignment="Left">
+            <TextBlock Text="LOCAL PROCESSING" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold" />
+          </Border>
+          <TextBlock Text="Your audio stays on this PC." Style="{StaticResource Caption}" />
+        </StackPanel>
+        <ListBox ItemsSource="{Binding Destinations}" SelectedItem="{Binding SelectedDestination}" Background="Transparent" BorderThickness="0"
+                 ItemContainerStyle="{StaticResource NavigationItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 AutomationProperties.Name="Studio navigation">
+          <ListBox.ItemTemplate><DataTemplate>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="28" /><ColumnDefinition /></Grid.ColumnDefinitions>
+              <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="13" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+            </Grid>
+          </DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+    <DockPanel Grid.Column="1" Margin="28,24,28,0">
+      <Grid DockPanel.Dock="Top" Margin="0,0,0,20">
+        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="{Binding PageTitle}" FontSize="28" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding PageDescription}" Foreground="{StaticResource MutedBrush}" Margin="0,5,12,0" /></StackPanel>
+        <Button Grid.Column="1" Content="+  Import audio" Command="{Binding ImportCommand}" Style="{StaticResource PrimaryButton}" VerticalAlignment="Center" Margin="0" />
+      </Grid>
+      <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="0,12" Margin="0,10,0,0">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock Text="{Binding Status}" AutomationProperties.LiveSetting="Polite" FontSize="12" />
+            <TextBlock Text="{Binding EngineSummary}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0" /></StackPanel>
+          <Button Grid.Column="1" Content="Cancel current job" Command="{Binding CancelCommand}" Margin="14,0,0,0" Padding="12,6" />
+        </Grid>
+      </Border>
+      <Border DockPanel.Dock="Top" Background="#40262D" CornerRadius="7" Padding="14" Margin="0,0,0,16"
+              Visibility="{Binding HasError, Converter={StaticResource BoolVisibility}}">
+        <DockPanel><Button DockPanel.Dock="Right" Content="Dismiss" Command="{Binding DismissErrorCommand}" Margin="12,0,0,0" Padding="10,5" />
+          <TextBlock Text="{Binding ErrorMessage}" Foreground="#FFD1D9" AutomationProperties.LiveSetting="Assertive" VerticalAlignment="Center" /></DockPanel>
+      </Border>
+      <ScrollViewer x:Name="WorkspaceScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+        <Grid>
+          <!-- Dashboard: only actual engine, model and session information. -->
+          <StackPanel Visibility="{Binding IsDashboard, Converter={StaticResource BoolVisibility}}">
+            <Border Style="{StaticResource Card}" Background="#172F32" Padding="28">
+              <StackPanel>
+                <TextBlock Text="MAKE ROOM FOR THE MUSIC" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold" />
+                <TextBlock Text="Vocals out. Possibilities in." FontSize="32" FontWeight="SemiBold" Margin="0,14,0,10" />
+                <TextBlock Text="Create vocal and instrumental stems with a verified local model. Import your audio; your original stays intact." MaxWidth="670" HorizontalAlignment="Left" Foreground="#C1D3D7" FontSize="15" />
+                <WrapPanel Margin="0,24,0,0"><Button Content="Open Vocal Remover →" Command="{Binding GoToVocalRemoverCommand}" Style="{StaticResource PrimaryButton}" />
+                  <Button Content="Runtime settings" Command="{Binding GoToSettingsCommand}" /></WrapPanel>
+              </StackPanel>
+            </Border>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="16" /><ColumnDefinition /></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="CPU ENGINE" Style="{StaticResource Caption}" />
+                <TextBlock Text="{Binding RuntimeSummary}" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock Text="No GPU is required to launch or separate audio." Style="{StaticResource Caption}" /></StackPanel></Border>
+              <Border Grid.Column="2" Style="{StaticResource Card}"><StackPanel><TextBlock Text="THIS SESSION" Style="{StaticResource Caption}" />
+                <TextBlock Text="{Binding ResultCount}" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock Text="Jobs and results are retained in Processing History across restarts." Style="{StaticResource Caption}" /></StackPanel></Border>
+            </Grid>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Your available model" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="{Binding SelectedModel.DisplayName, TargetNullValue=No model selected}" FontSize="20" />
+              <TextBlock Text="{Binding ModelSummary}" Style="{StaticResource Caption}" />
+              <TextBlock Text="CPU keeps the selected checkpoint. GPU choices depend on the model and its reviewed runtime." Foreground="{StaticResource MutedBrush}" />
+            </StackPanel></Border>
+          </StackPanel>
+
+          <!-- Functional single-file separation, backed by the existing worker. -->
+          <Grid Visibility="{Binding IsVocalRemover, Converter={StaticResource BoolVisibility}}">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="285" /><ColumnDefinition Width="18" /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <StackPanel>
+              <Border Style="{StaticResource Card}"><StackPanel>
+                <TextBlock Text="Source audio" Style="{StaticResource SectionTitle}" />
+                <Border Background="#0E1825" CornerRadius="7" Padding="16" BorderBrush="#3A5963" BorderThickness="1">
+                  <StackPanel><TextBlock Text="Drop audio files or a folder" FontWeight="SemiBold" />
+                    <TextBlock Text="Common audio formats · contents checked with FFprobe" Style="{StaticResource Caption}" />
+                    <Button Content="Browse audio…" Command="{Binding ImportCommand}" Margin="0,8,0,0" />
+                    <Button Content="Import folder…" Command="{Binding ImportFolderCommand}" Margin="0,8,0,0" /></StackPanel>
+                </Border>
+                <CheckBox Content="Allow audio from video containers" IsChecked="{Binding AllowMediaContainers}" IsEnabled="{Binding CanConfigure}" Margin="0,12,0,0" />
+                <TextBlock Text="Imported files (session only)" Style="{StaticResource Caption}" />
+                <ComboBox ItemsSource="{Binding ImportedFiles}" SelectedItem="{Binding SelectedImportedFile}" DisplayMemberPath="DisplayName" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="Imported audio files" />
+                <TextBlock Text="Audio stream" Style="{StaticResource Caption}" />
+                <ComboBox ItemsSource="{Binding AudioStreams}" SelectedItem="{Binding SelectedAudioStream}" DisplayMemberPath="DisplayName" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="Selected audio stream" />
+                <CheckBox Content="Allow surround downmix to stereo" IsChecked="{Binding DownmixMultichannel}" IsEnabled="{Binding CanConfigure}" Margin="0,12,0,0" />
+                <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" Margin="0,16,0,7" />
+                <TextBlock Text="{Binding FileSummary}" Foreground="{StaticResource MutedBrush}" FontSize="11" />
+                <Button Content="Inspect metadata" Command="{Binding InspectCommand}" Margin="0,16,0,0" />
+                <ProgressBar Value="{Binding ProgressPercent}" Height="3" Foreground="{StaticResource AccentBrush}" Background="#243346" Margin="0,12,0,0" />
+                <TextBlock Text="{Binding ProgressSummary}" Style="{StaticResource Caption}" />
+              </StackPanel></Border>
+              <Border Style="{StaticResource Card}"><StackPanel>
+                <TextBlock Text="Separation setup" Style="{StaticResource SectionTitle}" />
+                <TextBlock Text="Model" Style="{StaticResource Caption}" />
+                <ComboBox ItemsSource="{Binding Models}" SelectedItem="{Binding SelectedModel}" DisplayMemberPath="DisplayName" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="Separation model" />
+                <TextBlock Text="{Binding ModelSummary}" Style="{StaticResource Caption}" />
+                <TextBlock Text="Processing device" Style="{StaticResource Caption}" />
+                <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="DisplayName" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="Processing device">
+                  <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}"><Setter Property="IsEnabled" Value="{Binding Available}" /></Style></ComboBox.ItemContainerStyle>
+                </ComboBox>
+                <TextBlock Text="{Binding DeviceSummary}" Style="{StaticResource Caption}" />
+                <CheckBox Content="Allow one CPU retry if GPU fails" IsChecked="{Binding AllowCpuFallback}" IsEnabled="{Binding CanConfigure}" Margin="0,10,0,0" />
+                <TextBlock Text="DSP threads (model size and FP32 remain fixed)" Style="{StaticResource Caption}" />
+                <ComboBox ItemsSource="{Binding ProcessingThreadCounts}" SelectedItem="{Binding ProcessingThreadCount}" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="DSP thread count" />
+                <TextBlock Text="Output folder" Style="{StaticResource Caption}" />
+                <ComboBox ItemsSource="{Binding OutputFormats}" SelectedItem="{Binding SelectedOutputFormat}" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="Output audio format" />
+                <TextBox Text="{Binding OutputDirectory, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="Separation output directory" />
+                <Button Content="Choose folder…" Command="{Binding ChooseOutputDirectoryCommand}" Margin="0,8,0,0" />
+                <Button Content="Refresh model" Command="{Binding RefreshModelsCommand}" Margin="0,12,0,0" />
+              </StackPanel></Border>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <Button Content="Load original into shared preview" Command="{Binding PreviewOriginalCommand}" HorizontalAlignment="Left" Margin="0,0,0,10" />
+              <controls:AudioPreviewPanel Title="Shared audio preview" DataContext="{Binding Mixer}" />
+              <Border Style="{StaticResource Card}"><StackPanel>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding SeparationState}" Style="{StaticResource SectionTitle}" Margin="0,0,12,12" />
+                  <TextBlock Grid.Column="1" Text="{Binding ElapsedSummary}" Style="{StaticResource Caption}" /></Grid>
+                <TextBlock Text="{Binding SeparationHint}" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,16" />
+                <WrapPanel><Button Content="Separate audio" Command="{Binding SeparateCommand}" Style="{StaticResource PrimaryButton}" />
+                  <Button Content="Cancel" Command="{Binding CancelCommand}" /></WrapPanel>
+                <ProgressBar IsIndeterminate="True" Height="4" Foreground="{StaticResource AccentBrush}" Background="#243346" Margin="0,8,0,0"
+                             Visibility="{Binding IsSeparating, Converter={StaticResource BoolVisibility}}" AutomationProperties.Name="Separation running, no percentage available" />
+              </StackPanel></Border>
+              <Border x:Name="OutputResultsPanel" Style="{StaticResource Card}" Visibility="{Binding HasResults, Converter={StaticResource BoolVisibility}}"><StackPanel>
+                <TextBlock Text="Verified outputs" Style="{StaticResource SectionTitle}" />
+                <ItemsControl ItemsSource="{Binding Outputs}"><ItemsControl.ItemTemplate><DataTemplate>
+                  <Border Background="#0E1825" Padding="14" CornerRadius="6" Margin="0,0,0,10"><StackPanel>
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="16" />
+                    <TextBlock Text="{Binding Details}" Style="{StaticResource Caption}" />
+                    <TextBox Text="{Binding Path, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" FontSize="11" AutomationProperties.Name="Output file path" />
+                    <Button Content="Preview verified stem" Command="{Binding DataContext.PreviewVerifiedStemCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Path}" HorizontalAlignment="Left" />
+                  </StackPanel></Border>
+                </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                <Button Content="Open output folder ↗" Command="{Binding OpenOutputFolderCommand}" HorizontalAlignment="Left" />
+                <Button Content="Open result in Multi-Stem Studio" Command="{Binding OpenCurrentInMixerCommand}" HorizontalAlignment="Left" />
+                <TextBlock Text="Preview and Studio share one audio transport. Declared outputs are independently verified when opened." Style="{StaticResource Caption}" />
+              </StackPanel></Border>
+              <Expander Header="Source metadata and checksum" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,20">
+                <StackPanel Margin="0,14,0,0"><TextBlock Text="{Binding MetadataSummary}" /><TextBox Text="{Binding Sha256, Mode=OneWay}" IsReadOnly="True" FontFamily="Consolas" Margin="0,12,0,0" FontSize="11" /></StackPanel>
+              </Expander>
+            </StackPanel>
+          </Grid>
+
+          <StackPanel Visibility="{Binding IsMultiStem, Converter={StaticResource BoolVisibility}}">
+            <controls:EnsembleProposalPanel />
+            <controls:ProcessingProgressPanel /><controls:StudioPresetPanel />
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Open audio or a verified result" Style="{StaticResource SectionTitle}" />
+              <WrapPanel Margin="0,12,0,0">
+                <Button Content="Import one song…" Command="{Binding ImportCommand}" IsEnabled="{Binding Mixer.CanOpen}" Style="{StaticResource PrimaryButton}" />
+                <Button Content="Choose completed result in History" Command="{Binding NavigateCommand}" CommandParameter="{Binding Destinations[5]}" />
+                <Button Content="Open latest result" Command="{Binding OpenCurrentInMixerCommand}" />
+              </WrapPanel>
+              <Expander Header="Separate this source with the existing AI engine" Margin="0,12,0,0">
+                <StackPanel>
+                  <TextBlock Text="{Binding FileName}" Style="{StaticResource Caption}" />
+                  <ComboBox ItemsSource="{Binding Models}" SelectedItem="{Binding SelectedModel}" DisplayMemberPath="DisplayName" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="Studio separation model" />
+                  <TextBlock Text="{Binding ModelSummary}" Style="{StaticResource Caption}" />
+                  <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="DisplayName" IsEnabled="{Binding CanConfigure}" AutomationProperties.Name="Studio inference backend">
+                    <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}"><Setter Property="IsEnabled" Value="{Binding Available}" /></Style></ComboBox.ItemContainerStyle>
+                  </ComboBox>
+                  <TextBlock Text="Explicit audio stream index (leave empty for a single stream)" Style="{StaticResource Caption}" />
+                  <TextBox Text="{Binding Mixer.StreamIndex, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Studio source audio stream index" />
+                  <CheckBox Content="Allow audio from video containers" IsChecked="{Binding AllowMediaContainers}" />
+                  <CheckBox Content="Approve reviewed stereo downmix for multichannel audio" IsChecked="{Binding DownmixMultichannel}" />
+                  <CheckBox Content="Allow same-model CPU fallback" IsChecked="{Binding AllowCpuFallback}" />
+                  <TextBlock Text="Output folder for separation and mixes" Style="{StaticResource Caption}" />
+                  <TextBox Text="{Binding OutputDirectory, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Studio output base directory" />
+                  <Button Content="Choose output folder…" Command="{Binding ChooseOutputDirectoryCommand}" HorizontalAlignment="Left" />
+                  <ComboBox ItemsSource="{Binding OutputFormats}" SelectedItem="{Binding SelectedOutputFormat}" AutomationProperties.Name="Separation stem encoding" />
+                  <WrapPanel><Button Content="Separate and open real stems" Command="{Binding SeparateCommand}" /><Button Content="Cancel separation" Command="{Binding CancelCommand}" /></WrapPanel>
+                  <TextBlock Text="{Binding SeparationState}" Style="{StaticResource Caption}" /><TextBlock Text="{Binding ElapsedSummary}" Style="{StaticResource Caption}" />
+                </StackPanel>
+              </Expander>
+            </StackPanel></Border>
+            <controls:MixerWorkspace DataContext="{Binding Mixer}" />
+          </StackPanel>
+          <StackPanel Visibility="{Binding IsBatch, Converter={StaticResource BoolVisibility}}">
+            <controls:ProcessingProgressPanel /><controls:StudioPresetPanel />
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Persistent batch queue" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="{Binding BatchSummary}" TextWrapping="Wrap" AutomationProperties.Name="Queue state and counts" />
+              <TextBlock Text="One native job runs at a time. Pause and Stop finish the current job; Cancel Current interrupts it. Start/Resume is explicit after restart." Style="{StaticResource Caption}" />
+              <WrapPanel>
+                <Button Content="Add Files" Command="{Binding AddBatchFilesCommand}" />
+                <Button Content="Add Folder" Command="{Binding AddBatchFolderCommand}" />
+                <Button Content="Cancel Import" Command="{Binding CancelBatchImportCommand}" />
+                <Button Content="Start Queue" Command="{Binding StartBatchCommand}" Style="{StaticResource PrimaryButton}" />
+                <Button Content="Pause After Current" Command="{Binding PauseBatchCommand}" />
+                <Button Content="Resume" Command="{Binding ResumeBatchCommand}" />
+                <Button Content="Stop Scheduling" Command="{Binding StopBatchCommand}" />
+                <Button Content="Cancel Current" Command="{Binding CancelBatchCurrentCommand}" />
+                <Button Content="Open selected result in Studio" Command="{Binding OpenJobInMixerCommand}" CommandParameter="{Binding SelectedBatchItem.JobId}" IsEnabled="{Binding SelectedBatchItem.HasOutput}" />
+              </WrapPanel>
+              <ProgressBar Height="5" IsIndeterminate="True" Visibility="{Binding BatchNativeActive, Converter={StaticResource BoolVisibility}}" />
+              <TextBlock Text="{Binding BatchActivity}" TextWrapping="Wrap" Style="{StaticResource Caption}" AutomationProperties.Name="Active batch job activity" />
+              <Expander Header="Settings template for new imports and selected unstarted jobs">
+                <Grid IsEnabled="{Binding CanConfigure}" Margin="0,12,0,0">
+                  <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="20" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Text="Exact model revision" Style="{StaticResource Caption}" />
+                    <ComboBox ItemsSource="{Binding Models}" SelectedItem="{Binding SelectedModel}" DisplayMemberPath="DisplayName" AutomationProperties.Name="Batch model" />
+                    <TextBlock Text="{Binding SelectedModel.RevisionSummary}" Style="{StaticResource Caption}" />
+                    <TextBlock Text="Backend" Style="{StaticResource Caption}" />
+                    <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="DisplayName" AutomationProperties.Name="Batch backend">
+                      <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}"><Setter Property="IsEnabled" Value="{Binding Available}" /></Style></ComboBox.ItemContainerStyle>
+                    </ComboBox>
+                    <TextBlock Text="{Binding DeviceSummary}" Style="{StaticResource Caption}" />
+                    <CheckBox Content="Allow same-model CPU fallback" IsChecked="{Binding AllowCpuFallback}" />
+                    <TextBlock Text="DSP threads" Style="{StaticResource Caption}" />
+                    <ComboBox ItemsSource="{Binding ProcessingThreadCounts}" SelectedItem="{Binding ProcessingThreadCount}" AutomationProperties.Name="Batch DSP threads" />
+                    <CheckBox Content="Allow audio from media containers" IsChecked="{Binding AllowMediaContainers}" Margin="0,8,0,4" />
+                    <CheckBox Content="Approve supported multichannel stereo downmix" IsChecked="{Binding DownmixMultichannel}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Text="Validated export format" Style="{StaticResource Caption}" />
+                    <ComboBox ItemsSource="{Binding OutputFormats}" SelectedItem="{Binding SelectedOutputFormat}" AutomationProperties.Name="Batch output format" />
+                    <TextBlock Text="Output destination" Style="{StaticResource Caption}" />
+                    <TextBox Text="{Binding OutputDirectory, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Batch output destination" />
+                    <Button Content="Choose destination…" Command="{Binding ChooseOutputDirectoryCommand}" HorizontalAlignment="Left" />
+                    <TextBlock Text="Output folder naming" Style="{StaticResource Caption}" />
+                    <ComboBox ItemsSource="{Binding BatchNamingPolicies}" SelectedItem="{Binding BatchNamingPolicy}" AutomationProperties.Name="Batch naming policy" />
+                    <TextBlock Text="Stem names remain model-defined. Each job and attempt has a distinct result folder; existing files are never replaced." Style="{StaticResource Caption}" />
+                    <TextBlock Text="Optional audio stream index (blank requires a single audio stream)" Style="{StaticResource Caption}" />
+                    <TextBox Text="{Binding BatchStreamIndex, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" AutomationProperties.Name="Batch audio stream index" />
+                    <Button Content="Apply Settings to Selected" Command="{Binding ApplyBatchSettingsCommand}" HorizontalAlignment="Left" />
+                    <TextBlock Text="Only unstarted, unclaimed jobs can receive an explicit settings version. Started attempts stay frozen. Missing exact models are blocked until installed in Model Manager." Style="{StaticResource Caption}" />
+                  </StackPanel>
+                </Grid>
+              </Expander>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="170" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <TextBox Text="{Binding BatchSearch, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Search batch jobs"><TextBox.InputBindings><KeyBinding Key="Enter" Command="{Binding RefreshBatchCommand}" /></TextBox.InputBindings></TextBox>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding BatchStates}" SelectedItem="{Binding BatchState}" Margin="8,0" AutomationProperties.Name="Batch state filter" />
+                <Button Grid.Column="2" Content="Search / Refresh" Command="{Binding RefreshBatchCommand}" Margin="0" />
+              </Grid>
+              <DataGrid x:Name="BatchQueueGrid" ItemsSource="{Binding BatchItems}" SelectedItem="{Binding SelectedBatchItem}" SelectionChanged="OnBatchSelectionChanged"
+                        Height="420" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False"
+                        SelectionMode="Extended" SelectionUnit="FullRow" EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                        VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True"
+                        Background="{StaticResource PanelBrush}" Foreground="#F0F4FA" BorderBrush="{StaticResource StrokeBrush}" RowBackground="{StaticResource PanelBrush}"
+                        AlternatingRowBackground="{StaticResource ElevatedBrush}" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource StrokeBrush}" HeadersVisibility="Column" RowHeaderWidth="0"
+                        AutomationProperties.Name="Persistent virtualized batch queue">
+                <DataGrid.Resources><Style x:Key="BatchCellText" TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /><Setter Property="Foreground" Value="#F0F4FA" /><Setter Property="Margin" Value="7" /><Setter Property="VerticalAlignment" Value="Center" /></Style></DataGrid.Resources>
+                <DataGrid.CellStyle><Style TargetType="DataGridCell"><Setter Property="Foreground" Value="#F0F4FA" /><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#24544E" /><Setter Property="Foreground" Value="#FFFFFF" /></Trigger><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" /><Setter Property="BorderThickness" Value="1" /></Trigger></Style.Triggers></Style></DataGrid.CellStyle>
+                <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="{StaticResource ElevatedBrush}" /><Setter Property="Foreground" Value="#F0F4FA" /><Setter Property="Padding" Value="10" /><Setter Property="BorderBrush" Value="{StaticResource StrokeBrush}" /><Setter Property="BorderThickness" Value="0,0,1,1" /></Style></DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="Source / Job" Width="250"><DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel Margin="7"><TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" ToolTip="{Binding SourcePath}" /><TextBlock Text="{Binding JobId}" FontSize="11" Foreground="{StaticResource MutedBrush}" /></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                  <DataGridTextColumn ElementStyle="{StaticResource BatchCellText}" Header="State" Binding="{Binding State}" Width="95" />
+                  <DataGridTextColumn ElementStyle="{StaticResource BatchCellText}" Header="Model / Revision" Binding="{Binding ModelSummary}" Width="220" />
+                  <DataGridTextColumn ElementStyle="{StaticResource BatchCellText}" Header="Backend" Binding="{Binding BackendSummary}" Width="130" />
+                  <DataGridTextColumn ElementStyle="{StaticResource BatchCellText}" Header="Format" Binding="{Binding ExportFormat}" Width="70" />
+                  <DataGridTextColumn ElementStyle="{StaticResource BatchCellText}" Header="Stage / Measured activity" Binding="{Binding DetailedProgress}" Width="220" />
+                  <DataGridTextColumn ElementStyle="{StaticResource BatchCellText}" Header="Error / Blocked diagnosis" Binding="{Binding Diagnosis}" Width="270" />
+                  <DataGridTextColumn ElementStyle="{StaticResource BatchCellText}" Header="Last meaningful activity (UTC)" Binding="{Binding LastMeaningfulUtc}" Width="220" />
+                </DataGrid.Columns>
+              </DataGrid>
+              <TextBlock Text="Ctrl/Shift selects multiple rows on the current 25-job page. Drag files or a folder onto this page to validate and add them. Folder import does not recurse; at most 500 outstanding jobs are admitted." Style="{StaticResource Caption}" />
+              <WrapPanel>
+                <Button Content="Previous" Command="{Binding PreviousBatchCommand}" /><Button Content="Next" Command="{Binding NextBatchCommand}" />
+                <Button Content="Move Up" Command="{Binding MoveBatchUpCommand}" /><Button Content="Move Down" Command="{Binding MoveBatchDownCommand}" />
+                <Button Content="Remove Selected" Command="{Binding RemoveBatchSelectedCommand}" /><Button Content="Clear Pending" Command="{Binding ClearBatchPendingCommand}" />
+                <Button Content="Cancel Selected" Command="{Binding CancelBatchSelectedCommand}" /><Button Content="Cancel All Remaining" Command="{Binding CancelBatchRemainingCommand}" />
+                <Button Content="Retry Failed / Interrupted / Canceled" Command="{Binding RetryBatchCommand}" />
+                <Button Content="Recheck Blocked" Command="{Binding RecheckBatchCommand}" /><Button Content="Recover Interrupted Work" Command="{Binding RecoverBatchCommand}" />
+                <Button Content="Open Output Folder" Command="{Binding OpenBatchOutputCommand}" /><Button Content="View Details" Command="{Binding ViewBatchDetailsCommand}" />
+              </WrapPanel>
+              <TextBlock Text="{Binding SelectedBatchItem.SourcePath}" Style="{StaticResource Caption}" />
+              <TextBlock Text="{Binding SelectedBatchItem.OutputDirectory}" Style="{StaticResource Caption}" />
+              <Expander Header="Selected job configuration and attempts"><TextBox Text="{Binding BatchDetails}" IsReadOnly="True" TextWrapping="Wrap" Height="260" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Batch job details" /></Expander>
+              <Expander Header="Import diagnostics — every rejected or duplicate path">
+                <ListBox ItemsSource="{Binding BatchImportIssues}" Height="170" Background="{StaticResource ElevatedBrush}" BorderBrush="{StaticResource StrokeBrush}" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True">
+                  <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="5"><TextBlock Text="{Binding Path}" /><TextBlock Text="{Binding Code}" Foreground="{StaticResource AccentBrush}" /><TextBlock Text="{Binding Message}" Foreground="{StaticResource MutedBrush}" /></StackPanel></DataTemplate></ListBox.ItemTemplate>
+                </ListBox>
+              </Expander>
+            </StackPanel></Border>
+          </StackPanel>
+          <StackPanel Visibility="{Binding IsModelManager, Converter={StaticResource BoolVisibility}}">
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Verified model catalog" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="Browse immutable revisions and offline installation state. Filters do not change your processing selection." Foreground="{StaticResource MutedBrush}" />
+              <TextBlock Text="{Binding SelectedRevisionSummary}" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" Margin="0,12,0,0" />
+              <TextBox Text="{Binding ModelDirectory, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanConfigure}" Margin="0,16,0,10" AutomationProperties.Name="Model directory" />
+              <WrapPanel><Button Content="Choose model folder…" Command="{Binding ChooseModelDirectoryCommand}" /><Button Content="Refresh and verify" Command="{Binding RefreshModelsCommand}" /></WrapPanel>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}" AutomationProperties.Name="Installed model lifecycle"><StackPanel>
+              <TextBlock Text="Installed revisions" Style="{StaticResource SectionTitle}" />
+              <ItemsControl ItemsSource="{Binding InstalledModels}"><ItemsControl.ItemTemplate><DataTemplate>
+                <Border BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,0,0,1" Padding="0,8"><StackPanel>
+                  <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" /><TextBlock Text="{Binding RevisionSummary}" Style="{StaticResource Caption}" />
+                  <Button Content="Preview this installed revision" Command="{Binding DataContext.ViewInstalledRevisionCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" HorizontalAlignment="Left" />
+                </StackPanel></Border>
+              </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+              <TextBlock Text="{Binding ModelStorageSummary}" TextWrapping="Wrap" Margin="0,10,0,6" />
+              <TextBlock Text="{Binding LifecycleUsage}" TextWrapping="Wrap" Margin="0,10,0,6" />
+              <TextBlock Text="{Binding LifecycleUpdateSummary}" TextWrapping="Wrap" Foreground="{StaticResource AccentBrush}" />
+              <TextBlock Text="{Binding LifecycleSummary}" TextWrapping="Wrap" Margin="0,8,0,8" />
+              <WrapPanel><Button Content="Refresh lifecycle" Command="{Binding RefreshLifecycleCommand}" /><Button Content="Unload processing model" Command="{Binding UnloadProcessingModelCommand}" /><Button Content="Remove exact revision…" Command="{Binding RemoveRevisionCommand}" /><Button Content="Preview approved update" Command="{Binding PreviewApprovedUpdateCommand}" /></WrapPanel>
+              <WrapPanel><Button Content="Relocate model storage…" Command="{Binding RelocateStorageCommand}" /><Button Content="Resume pending operation" Command="{Binding ResumeLifecycleCommand}" /><Button Content="Recover abandoned processing stages" Command="{Binding RecoverStagesCommand}" /><Button Content="Cancel / pause" Command="{Binding CancelCommand}" /></WrapPanel>
+              <Button Content="Open recovery diagnostics" Command="{Binding OpenRecoveryDiagnosticsCommand}" HorizontalAlignment="Left" />
+              <Expander Header="Last recovery diagnostics"><TextBox Text="{Binding LifecycleDiagnostics, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="220" VerticalScrollBarVisibility="Auto" /></Expander>
+              <Expander Header="Recovery reference"><TextBox Text="{Binding LifecycleOperationId, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Lifecycle recovery reference" /></Expander>
+              <TextBlock Text="Updates use reviewed local revisions. Download first, then explicitly select the installed revision. Relocation verifies copies before switching storage and retains the source cache for rollback." Style="{StaticResource Caption}" />
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}" AutomationProperties.Name="Model download progress"><StackPanel>
+              <TextBlock Text="Download and installation" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="{Binding TransferSummary}" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding TransferMetrics}" Style="{StaticResource Caption}" />
+              <ProgressBar Minimum="0" Maximum="100" Value="{Binding TransferPercent, Mode=OneWay}" IsIndeterminate="{Binding TransferIndeterminate}"
+                           Background="{StaticResource WindowBrush}" Foreground="{StaticResource AccentBrush}" BorderThickness="0" Height="8" Margin="0,8,0,12" />
+              <TextBlock Text="{Binding TransferNotice}" TextWrapping="Wrap" Margin="0,0,0,12" />
+              <WrapPanel><Button Content="Cancel download" Command="{Binding CancelDownloadCommand}" /><Button Content="Retry exact revision" Command="{Binding RetryDownloadCommand}" /></WrapPanel>
+              <TextBlock Text="100% transferred means the bytes arrived. Installation succeeds only after verification and atomic publication. You can navigate while a transfer runs." Style="{StaticResource Caption}" />
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Search by name, revision, description or attribution" Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding CatalogSearch, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Search model catalog" Margin="0,8,0,12" />
+              <Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <ComboBox ItemsSource="{Binding CatalogArchitectures}" SelectedItem="{Binding CatalogArchitecture}" AutomationProperties.Name="Architecture filter" Margin="0,0,10,0" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding CatalogStates}" SelectedItem="{Binding CatalogState}" AutomationProperties.Name="Installed or available filter" />
+              </Grid>
+              <TextBlock Text="{Binding CatalogCountSummary}" Style="{StaticResource Caption}" Margin="0,12,0,12" />
+              <ListBox ItemsSource="{Binding CatalogModels}" SelectedItem="{Binding CatalogPreview}" MaxHeight="300" AutomationProperties.Name="Model revisions"
+                       Background="{StaticResource WindowBrush}" Foreground="#F0F4FA" BorderBrush="{StaticResource StrokeBrush}">
+                <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="RevisionBorder" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="4" CornerRadius="4">
+                      <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="RevisionBorder" Property="Background" Value="{StaticResource ElevatedBrush}" /></Trigger>
+                      <Trigger Property="IsSelected" Value="True"><Setter TargetName="RevisionBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}" /><Setter TargetName="RevisionBorder" Property="Background" Value="{StaticResource ElevatedBrush}" /></Trigger>
+                      <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="RevisionBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}" /></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate></Setter.Value></Setter>
+                </Style></ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="8">
+                  <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding RevisionSummary}" Style="{StaticResource Caption}" />
+                  <TextBlock Text="{Binding InventoryLabel}" Foreground="{StaticResource AccentBrush}" />
+                </StackPanel></DataTemplate></ListBox.ItemTemplate>
+              </ListBox>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Revision details" Style="{StaticResource SectionTitle}" />
+              <StackPanel DataContext="{Binding CatalogPreview}">
+                <TextBlock Text="{Binding DisplayName}" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,8,0,8" />
+                <TextBlock Text="{Binding RevisionSummary}" Style="{StaticResource Caption}" />
+                <TextBlock Text="{Binding Family}" Style="{StaticResource Caption}" />
+                <TextBlock Text="{Binding AvailabilitySummary}" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" Margin="0,12,0,8" />
+                <TextBlock Text="Output stems" FontWeight="SemiBold" /><TextBlock Text="{Binding StemSummary}" Style="{StaticResource Caption}" />
+                <TextBlock Text="{Binding SampleRateSummary}" Style="{StaticResource Caption}" />
+                <TextBlock Text="{Binding AssetSummary}" Style="{StaticResource Caption}" Margin="0,8,0,0" />
+                <TextBlock Text="{Binding DigestLabel}" Style="{StaticResource Caption}" />
+                <TextBox Text="{Binding Sha256, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Expected SHA256" />
+                <TextBlock Text="Sealed manifest digest" Style="{StaticResource Caption}" />
+                <TextBox Text="{Binding ManifestSha256, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Sealed manifest SHA256" />
+                <ItemsControl ItemsSource="{Binding Assets}"><ItemsControl.ItemTemplate><DataTemplate><StackPanel Margin="0,6">
+                  <TextBlock Text="{Binding Filename}" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding SizeBytes, StringFormat={}{0:N0} bytes}" Style="{StaticResource Caption}" />
+                  <TextBox Text="{Binding Sha256, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Checkpoint asset SHA256" />
+                  <TextBox Text="{Binding SourceUrl, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Checkpoint asset source" />
+                </StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                <TextBlock Text="License and redistribution" FontWeight="SemiBold" Margin="0,12,0,0" /><TextBlock Text="{Binding LicenseSummary}" Style="{StaticResource Caption}" />
+                <TextBox Text="{Binding LicenseUrl, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="License source" />
+                <TextBlock Text="Source attribution" FontWeight="SemiBold" Margin="0,12,0,0" /><TextBlock Text="{Binding SourceAttribution}" Style="{StaticResource Caption}" />
+                <TextBox Text="{Binding SourceUrl, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Approved checkpoint source" />
+                <TextBlock Text="Checkpoint storage location" FontWeight="SemiBold" Margin="0,12,0,0" />
+                <TextBox Text="{Binding LocalPath, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Installed revision location" />
+                <TextBlock Text="Adapter and processing settings" FontWeight="SemiBold" Margin="0,12,0,0" /><TextBlock Text="{Binding RequiredAdapter}" Style="{StaticResource Caption}" />
+                <TextBlock Text="{Binding SettingsSummary}" Style="{StaticResource Caption}" />
+                <TextBlock Text="Compatibility evidence" FontWeight="SemiBold" Margin="0,12,0,0" /><TextBlock Text="{Binding CompatibilitySummary}" Style="{StaticResource Caption}" />
+                <TextBlock Text="{Binding MemorySummary}" Style="{StaticResource Caption}" Margin="0,8,0,0" />
+              </StackPanel>
+              <WrapPanel Margin="0,16,0,0"><Button Content="Use this exact revision" Command="{Binding UseCatalogRevisionCommand}" />
+                <Button Content="Download reviewed revision" Command="{Binding DownloadModelCommand}" ToolTip="Explicit HTTPS download; existing immutable revisions are never overwritten." /></WrapPanel>
+              <TextBlock Text="No automatic downloads. Only the exact reviewed MDX ONNX asset and complete four-file UMX-HQ bundle are eligible. Other checkpoints remain unavailable." Style="{StaticResource Caption}" />
+            </StackPanel></Border>
+          </StackPanel>
+          <StackPanel Visibility="{Binding IsHistory, Converter={StaticResource BoolVisibility}}">
+            <controls:EnsembleProposalPanel />
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Processing History" Style="{StaticResource SectionTitle}" />
+              <Button Content="Saved mixer projects" Command="{Binding OpenSavedMixerProjectsCommand}" HorizontalAlignment="Left" />
+              <Expander Header="Selected job parameters, warnings and attempts"><TextBox Text="{Binding HistoryDetailText,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="300" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Detailed retained job and attempts" /></Expander>
+              <TextBlock Text="{Binding HistorySummary}" Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding HistorySearch, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Search history" MaxLength="200" />
+              <WrapPanel><ComboBox ItemsSource="{Binding HistoryStates}" SelectedItem="{Binding HistoryState}" MinWidth="150" AutomationProperties.Name="History state filter" />
+                <ComboBox ItemsSource="{Binding HistoryBackends}" SelectedItem="{Binding HistoryBackend}" MinWidth="150" AutomationProperties.Name="History actual backend filter" />
+                <Button Content="Search / refresh" Command="{Binding RefreshHistoryCommand}" /><Button Content="Reconcile interrupted work" Command="{Binding ReconcileHistoryCommand}" />
+                <Button Content="Previous" Command="{Binding PreviousHistoryCommand}" /><Button Content="Next" Command="{Binding NextHistoryCommand}" /></WrapPanel>
+              <ItemsControl ItemsSource="{Binding HistoryItems}"><ItemsControl.ItemTemplate><DataTemplate>
+                <Border Background="#0E1825" CornerRadius="6" Padding="14" Margin="0,8,0,0"><StackPanel>
+                  <TextBlock Text="{Binding Summary}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding IdentitySummary}" Style="{StaticResource Caption}" />
+                  <TextBlock Text="{Binding ProcessingSummary}" Style="{StaticResource Caption}" />
+                  <TextBlock Text="{Binding OutputDirectory}" Style="{StaticResource Caption}" />
+                  <TextBlock Text="{Binding Warning}" TextWrapping="Wrap" Foreground="#F0BA76" />
+                  <WrapPanel>
+                    <Button Content="Verify / view outputs" IsEnabled="{Binding HasResult}" Command="{Binding DataContext.ValidateHistoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                    <Button Content="Open in Studio" IsEnabled="{Binding HasResult}" Command="{Binding DataContext.OpenJobInMixerCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding JobId}" />
+                    <Button Content="Use as comparison B" IsEnabled="{Binding HasResult}" Command="{Binding DataContext.CompareHistoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                    <Button Content="Details / attempts" Command="{Binding DataContext.HistoryDetailsCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                    <Button Content="Open output" IsEnabled="{Binding HasResult}" Command="{Binding DataContext.OpenHistoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                    <Button Content="Retry" IsEnabled="{Binding CanRetry}" Command="{Binding DataContext.RetryHistoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                    <Button Content="Cancel pending" IsEnabled="{Binding IsPending}" Command="{Binding DataContext.CancelPendingHistoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                    <Button Content="Forget history…" IsEnabled="{Binding CanForget}" Command="{Binding DataContext.ForgetHistoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                  </WrapPanel>
+                </StackPanel></Border>
+              </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Session activity" Style="{StaticResource SectionTitle}" />
+              <ItemsControl ItemsSource="{Binding Activity}"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,10" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </StackPanel></Border>
+          </StackPanel>
+          <StackPanel Visibility="{Binding IsSettings, Converter={StaticResource BoolVisibility}}">
+            <Border Style="{StaticResource Card}"><StackPanel IsEnabled="{Binding CanConfigure}">
+              <TextBlock Text="Local CPU runtime" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="Python inference executable" Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding PythonPath, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Python executable path" />
+              <TextBlock Text="{Binding ActivePythonPath}" TextWrapping="Wrap" Style="{StaticResource Caption}" />
+              <TextBlock Text="{Binding SupportedRuntimeModels}" TextWrapping="Wrap" Style="{StaticResource Caption}" />
+              <TextBlock Text="{Binding RuntimeProfileSummary}" TextWrapping="Wrap" Style="{StaticResource Caption}" />
+              <WrapPanel><Button Content="Detect Again" Command="{Binding DetectRuntimeCommand}" /><Button Content="Use Recommended Tools" Command="{Binding UseRecommendedRuntimeCommand}" /><Button Content="Open Diagnostics" Command="{Binding OpenRuntimeDiagnosticsCommand}" /><Button Content="Repair Managed Environment" Command="{Binding RepairManagedRuntimeCommand}" /></WrapPanel>
+              <Expander Header="Runtime candidates and validation"><TextBlock Text="{Binding RuntimeDiagnostics}" TextWrapping="Wrap" /></Expander>
+              <Button Content="Select Python…" Command="{Binding ChoosePythonCommand}" HorizontalAlignment="Left" Margin="0,8,0,8" />
+              <TextBlock Text="Shared FFmpeg / FFprobe pair" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="FFmpeg executable preference" Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding FfmpegPath, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="FFmpeg executable path" />
+              <Button Content="Select FFmpeg…" Command="{Binding ChooseFfmpegCommand}" HorizontalAlignment="Left" />
+              <TextBlock Text="FFprobe executable preference (validated with FFmpeg)" Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding FfprobePath, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="FFprobe executable path" />
+              <Button Content="Select FFprobe…" Command="{Binding ChooseFfprobeCommand}" HorizontalAlignment="Left" Margin="0,8,0,8" />
+              <Button Content="Validate Environment" Command="{Binding ValidateEnvironmentCommand}" HorizontalAlignment="Left" />
+              <TextBlock Text="{Binding MediaSummary}" TextWrapping="Wrap" />
+              <Expander Header="Media tool diagnostics"><TextBlock Text="{Binding MediaDiagnostics}" TextWrapping="Wrap" /></Expander>
+              <TextBlock Text="Model directory" Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding ModelDirectory, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Settings model directory" />
+              <Button Content="Choose model folder…" Command="{Binding ChooseModelDirectoryCommand}" HorizontalAlignment="Left" Margin="0,8,0,8" />
+              <TextBlock Text="Default output directory" Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding OutputDirectory, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Settings output directory" />
+              <Button Content="Choose output folder…" Command="{Binding ChooseOutputDirectoryCommand}" HorizontalAlignment="Left" Margin="0,8,0,8" />
+              <TextBlock Text="Save &amp; connect applies these paths and reconnects the worker. Restart uses its current interpreter. Media tools are passed explicitly; no PATH changes are required. Invalid preferences are diagnosed before a valid alternative is selected." Style="{StaticResource Caption}" />
+              <WrapPanel Margin="0,10,0,0"><Button Content="Save &amp; connect" Command="{Binding ConnectCommand}" Style="{StaticResource PrimaryButton}" /><Button Content="Restart worker" Command="{Binding RestartCommand}" /></WrapPanel>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel IsEnabled="{Binding CanConfigure}">
+              <TextBlock Text="History and recovery retention" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="Terminal event days (1–3650); each attempt also retains at most 64 meaningful events." Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding TerminalEventDays}" AutomationProperties.Name="Terminal event retention days" />
+              <TextBlock Text="Owned orphan cleanup: minimum age in hours, maximum records per pass, maximum MiB per pass." Style="{StaticResource Caption}" />
+              <TextBox Text="{Binding OwnedTempMinimumAgeHours}" AutomationProperties.Name="Owned temporary minimum age hours" />
+              <TextBox Text="{Binding OwnedTempMaxRecords}" AutomationProperties.Name="Owned temporary maximum records" />
+              <TextBox Text="{Binding OwnedTempMaxMiB}" AutomationProperties.Name="Owned temporary maximum MiB" />
+              <Button Content="Save retention policy" Command="{Binding SaveRetentionCommand}" HorizontalAlignment="Left" />
+              <TextBlock Text="Results, recordings, model files and ownership evidence are retained. Log limits use AVS_LOG_RETENTION_DAYS and AVS_LOG_RETENTION_FILES at startup (defaults 14 days / 14 files, 10 MB each)." Style="{StaticResource Caption}" />
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Engine status" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="{Binding RuntimeSummary}" /><TextBlock Text="{Binding DeviceSummary}" Style="{StaticResource Caption}" />
+              <TextBlock Text="CPU inference uses the verified CPU environment. Optional DirectML/CUDA environments stay separate; actual model compute evidence is required. UMX-HQ remains CPU-only." Foreground="{StaticResource MutedBrush}" />
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Hardware and backend availability" Style="{StaticResource SectionTitle}" />
+              <Button Content="Refresh hardware inventory" Command="{Binding RefreshHardwareCommand}" HorizontalAlignment="Left" />
+              <TextBlock Text="{Binding HardwareSummary}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0" />
+            </StackPanel></Border>
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+    </DockPanel>
+  </Grid>
+</Window>

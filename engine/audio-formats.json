@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "audio_extensions": [".wav", ".wave", ".mp3", ".flac", ".m4a", ".aac", ".alac", ".ogg", ".oga", ".opus", ".wma", ".aif", ".aiff", ".aifc", ".aiffc", ".au", ".caf", ".mka", ".ac3", ".ape", ".wv"],
+  "media_extensions": [".mp4", ".mkv", ".webm", ".mov", ".avi", ".wmv"],
+  "demuxers": ["wav", "mp3", "flac", "mov", "aac", "ogg", "asf", "aiff", "au", "caf", "matroska", "webm", "avi", "ac3", "ape", "wv"]
+}

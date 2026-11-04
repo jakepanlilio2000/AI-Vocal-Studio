@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "purpose": "Operational codec validation using original deterministic stereo tones, not private recordings.",
+  "license": "MIT (original project assets)",
+  "sample_rate": 44100,
+  "channels": 2,
+  "frames": 6615,
+  "fixtures": [
+    {
+      "id": "wav",
+      "label": "WAV PCM",
+      "filename": "tone.wav",
+      "sha256": "74fd3539020fb5c1685135e40c6c020fd2f0aea163462bf05f6ac4a825747809",
+      "decoders": [
+        "pcm_s16le"
+      ],
+      "extensions": [
+        ".wav",
+        ".wave"
+      ],
+      "encoder": "pcm_f32le"
+    },
+    {
+      "id": "mp3",
+      "label": "MP3",
+      "filename": "tone.mp3",
+      "sha256": "6cd69eeb4df318b448f9e07c6e725caac518d55951cf8744ee41ca36d44f6ce0",
+      "decoders": [
+        "mp3",
+        "mp3float"
+      ],
+      "extensions": [
+        ".mp3"
+      ],
+      "encoder": "libmp3lame"
+    },
+    {
+      "id": "flac",
+      "label": "FLAC",
+      "filename": "tone.flac",
+      "sha256": "4752497dedf527aa41b810e83d0eaf6ffa8ef561027cc378d4e8713e2bd30319",
+      "decoders": [
+        "flac"
+      ],
+      "extensions": [
+        ".flac"
+      ],
+      "encoder": "flac"
+    },
+    {
+      "id": "aac",
+      "label": "M4A / AAC",
+      "filename": "tone.m4a",
+      "sha256": "6bfbcf6006ef586f799e61007a40be371d58cfa8716b8c362a155e807ce9b9fa",
+      "decoders": [
+        "aac"
+      ],
+      "extensions": [
+        ".m4a"
+      ],
+      "encoder": "aac"
+    },
+    {
+      "id": "vorbis",
+      "label": "OGG Vorbis",
+      "filename": "tone.ogg",
+      "sha256": "cdc6f3a2b6e58157d768c93fced319d5ad9be908fd4a415d6a5b88897990499d",
+      "decoders": [
+        "vorbis"
+      ],
+      "extensions": [
+        ".ogg",
+        ".oga"
+      ],
+      "encoder": "libvorbis"
+    },
+    {
+      "id": "opus",
+      "label": "Opus",
+      "filename": "tone.opus",
+      "sha256": "d33ffc761fc19802130494f750ebfefdf79b0507c8bddf96ad0c975659735969",
+      "decoders": [
+        "opus",
+        "libopus"
+      ],
+      "extensions": [
+        ".opus"
+      ],
+      "encoder": "libopus"
+    },
+    {
+      "id": "wma",
+      "label": "WMA",
+      "filename": "tone.wma",
+      "sha256": "3359299dac83a430ac70f7a7d8f4dd3c49bfb90c5773b0f3b714ca4fd92b284c",
+      "decoders": [
+        "wmav2"
+      ],
+      "extensions": [
+        ".wma"
+      ],
+      "encoder": "wmav2"
+    },
+    {
+      "id": "aiff",
+      "label": "AIFF PCM",
+      "filename": "tone.aiff",
+      "sha256": "89dab667c7f8e4a8a9e1f8f92cad48cc85f6b863ed0dae88f28f93a70fb24716",
+      "decoders": [
+        "pcm_s16be"
+      ],
+      "extensions": [
+        ".aif",
+        ".aiff"
+      ],
+      "encoder": "pcm_s16be"
+    },
+    {
+      "id": "alac",
+      "label": "ALAC",
+      "filename": "tone-alac.m4a",
+      "sha256": "f5a44ee76b24f581f99ac4d7d2eff9dce6e536f915bd3bd55ce7c42a566572a5",
+      "decoders": [
+        "alac"
+      ],
+      "extensions": [
+        ".alac"
+      ],
+      "encoder": "alac"
+    },
+    {
+      "id": "aac-adts",
+      "label": "AAC ADTS",
+      "filename": "tone.aac",
+      "sha256": "ebba97d5d133a15d82a8be6490f1f64fd3543a58cea742e2577019f7dae82119",
+      "decoders": [
+        "aac"
+      ],
+      "extensions": [
+        ".aac"
+      ],
+      "encoder": "aac"
+    }
+  ]
+}
