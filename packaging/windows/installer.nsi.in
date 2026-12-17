@@ -1,0 +1,47 @@
+; AI-Vocal-Studio NSIS Installer Template (CPack)
+!include "MUI2.nsh"
+
+Name "@CPACK_PACKAGE_NAME@ @CPACK_PACKAGE_VERSION@"
+OutFile "@CPACK_TOPLEVEL_DIRECTORY@/@CPACK_OUTPUT_FILE_NAME@"
+InstallDir "$PROGRAMFILES64\@CPACK_PACKAGE_INSTALL_DIRECTORY@"
+InstallDirRegKey HKLM "Software\@CPACK_PACKAGE_NAME@" "InstallLocation"
+RequestExecutionLevel admin
+
+!define MUI_ABORTWARNING
+!define MUI_ICON "@CMAKE_CURRENT_SOURCE_DIR@/packaging/windows/app_icon.ico"
+!define MUI_UNICON "@CMAKE_CURRENT_SOURCE_DIR@/packaging/windows/app_icon.ico"
+
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_LICENSE "@CPACK_RESOURCE_FILE_LICENSE@"
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+
+!insertmacro MUI_LANGUAGE "English"
+
+Section "MainSection" SEC01
+    SetOutPath "$INSTDIR\bin"
+    File /r "@CPACK_TEMPORARY_DIRECTORY@\bin\*.*"
+
+    SetOutPath "$INSTDIR\models"
+    File "@CPACK_TEMPORARY_DIRECTORY@\models\manifest.v1.json"
+
+    CreateDirectory "$SMPROGRAMS\@CPACK_PACKAGE_NAME@"
+    CreateShortCut "$SMPROGRAMS\@CPACK_PACKAGE_NAME\@CPACK_PACKAGE_NAME@.lnk" "$INSTDIR\bin\AI-Vocal-Studio.exe"
+    CreateShortCut "$DESKTOP\@CPACK_PACKAGE_NAME@.lnk" "$INSTDIR\bin\AI-Vocal-Studio.exe"
+
+    WriteRegStr HKLM "Software\@CPACK_PACKAGE_NAME@" "InstallLocation" "$INSTDIR"
+    WriteUninstaller "$INSTDIR\Uninstall.exe"
+SectionEnd
+
+Section "Uninstall"
+    Delete "$DESKTOP\@CPACK_PACKAGE_NAME@.lnk"
+    Delete "$SMPROGRAMS\@CPACK_PACKAGE_NAME\@CPACK_PACKAGE_NAME@.lnk"
+    RMDir "$SMPROGRAMS\@CPACK_PACKAGE_NAME@"
+    RMDir /r "$INSTDIR"
+    DeleteRegKey HKLM "Software\@CPACK_PACKAGE_NAME@"
+SectionEnd
+

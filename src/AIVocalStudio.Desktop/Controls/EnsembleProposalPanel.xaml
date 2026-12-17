@@ -1,8 +1,0 @@
-<UserControl x:Class="AIVocalStudio.Desktop.Controls.EnsembleProposalPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
- <Border Style="{StaticResource Card}"><Expander Header="Ensemble admission · proposals only"><StackPanel Margin="0,10,0,0">
-  <TextBlock Text="Use real MDX and UMX vocals from the same source/stream in A/B first. Proposals preserve exact component receipts, settings, alignment and references. Execution is not qualified." Style="{StaticResource Caption}" TextWrapping="Wrap" />
-  <WrapPanel><Button Content="Save reviewed component proposal" Command="{Binding SaveEnsembleProposalCommand}" /><Button Content="Refresh proposals" Command="{Binding RefreshEnsembleProposalsCommand}" /><Button Content="View proposal details" Command="{Binding ViewEnsembleProposalCommand}" /><Button Content="Delete proposal…" Command="{Binding DeleteEnsembleProposalCommand}" /><Button Content="Process ensemble · unavailable" IsEnabled="False" ToolTip="No qualified combination strategy; no ensemble scheduler or publication is enabled." /></WrapPanel>
-  <ComboBox ItemsSource="{Binding EnsembleProposals}" SelectedItem="{Binding SelectedEnsembleProposal}" DisplayMemberPath="Summary" AutomationProperties.Name="Retained ensemble proposals" />
-  <TextBox Text="{Binding EnsembleSummary,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="260" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Ensemble admission details and blockers" />
- </StackPanel></Expander></Border>
-</UserControl>

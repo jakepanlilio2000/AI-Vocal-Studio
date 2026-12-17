@@ -172,3 +172,24 @@ id_ed25519
 .DS_Store
 Thumbs.db
 Desktop.ini
+# --- AI-Vocal-Studio Native C++20 & Agent Evidence ---
+.evidence/
+build/
+out/
+cmake-build-*/
+*.part
+*.verified.json
+*.onnx
+*.gguf
+*.bin
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.mp4
+*.wav
+*.flac
+*.dmg
+*.app/
+

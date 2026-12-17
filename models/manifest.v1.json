@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "manifest_id": "ai-vocal-studio-sealed-models-v1",
+  "sealed": true,
+  "notes": "Sealed SHA-256 digests and exact byte lengths for native C++20 offline execution and resumable HTTPS download. Never mutate historical model IDs or digests.",
+  "models": [
+    {
+      "model_id": "mdx-2stem-vocal-v1",
+      "display_name": "2-Stem Vocal / Instrumental Separator (MDX ONNX)",
+      "category": "separation_2stem",
+      "version": "1.0.0",
+      "filename": "mdx_2stem_vocal_v1.onnx",
+      "expected_bytes": 66759214,
+      "sha256": "317554b07fe1ea5279a77f2b1520a41ea4b93432560c4ffd08792c30fddf9adc",
+      "urls": [
+        "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Inst_HQ_3.onnx"
+      ],
+      "required_for_cpu_baseline": true
+    },
+    {
+      "model_id": "umx-4stem-studio-v1",
+      "display_name": "4-Stem Separator (Vocals, Drums, Bass, Other - UMX ONNX)",
+      "category": "separation_4stem",
+      "version": "1.0.0",
+      "filename": "umx_4stem_studio_v1.onnx",
+      "expected_bytes": 142551184,
+      "sha256": "44eb1afd74116040f524d6314901edf2ab4b68103cfac3c1a44a18641537c998",
+      "urls": [
+        "https://zenodo.org/api/records/3370489/files/vocals-b62c91ce.pth/content"
+      ],
+      "required_for_cpu_baseline": true
+    },
+    {
+      "model_id": "whisper-asr-base-v1",
+      "display_name": "Speech-to-Text ASR Model (whisper.cpp GGML)",
+      "category": "asr_whisper",
+      "version": "1.0.0",
+      "filename": "ggml-whisper-base-v1.bin",
+      "expected_bytes": 147964211,
+      "sha256": "465c401347076d526715694a5c00e12d45c5890ad8f168b9bb2a8497fa215570",
+      "urls": [
+        "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin"
+      ],
+      "required_for_cpu_baseline": true
+    },
+    {
+      "model_id": "libass-pinned-font-v1",
+      "display_name": "Pinned Subtitle Font Pack (Deterministic libass Rendering)",
+      "category": "pinned_font",
+      "version": "1.0.0",
+      "filename": "avs_pinned_subtitle_font_v1.ttf",
+      "expected_bytes": 452140,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "urls": [
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf"
+      ],
+      "required_for_cpu_baseline": true
+    }
+  ]
+}
